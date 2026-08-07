@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Portal - Application for Leave (CS Form No. 6)</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --bg-light: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); padding: 20px; }
+
+        nav {
+            background-color: #0d5f58;
+            padding: 10px 20px;
+            display: flex;
+            gap: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #334155;
+            text-transform: uppercase;
+        }
+
+        input[type="text"], input[type="email"], input[type="number"], input[type="date"], input[type="file"], select, textarea {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+        }
+
+        .signature-upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 6px;
+            background: #fafafa;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .signature-preview {
+            margin-top: 10px;
+            max-height: 80px;
+            display: none;
+            border: 1px solid #ccc;
+            padding: 4px;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-submit-container {
+            margin-top: 25px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="applicant.html">Teacher Application Form</a>
+        <span style="color: white;">|</span>
+        <a href="supervisor.html">Supervisor Portal</a>
+    </nav>
+
+    <header>
+        <div>
+            <h2>Schools Division Portal</h2>
+            <p style="font-size: 12px; opacity: 0.9;">Teacher & Applicant Portal - CS Form No. 6 Submission</p>
+        </div>
+        <div style="font-size: 13px; font-weight: bold; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 4px;">
+            Applicant Portal
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Application for Leave (CS Form No. 6)</h2>
+            <p style="font-size: 14px; color: #64748b; margin-top: 5px;">Fill out all required details accurately before submitting to your immediate supervisor.</p>
+        </div>
+
+        <form id="leaveApplicationForm" onsubmit="submitApplication(event)">
+            <div class="form-grid">
+                
+                <!-- PERSONAL INFORMATION -->
+                <div class="form-group full-width">
+                    <label>Full Name (Last Name, First Name, Middle Name)</label>
+                    <input type="text" id="applicantName" placeholder="e.g. Dela Cruz, Juan Pedro" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address (For Notifications)</label>
+                    <input type="email" id="applicantEmail" placeholder="teacher@deped.gov.ph" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Office / Department / School</label>
+                    <input type="text" id="office" placeholder="e.g. Pampanga High School / SDO Pampanga" required>
+                </div>
+
+                <!-- POSITION & SALARY DROPDOWNS -->
+                <div class="form-group">
+                    <label>Position / Title</label>
+                    <select id="position" required>
+                        <option value="">-- Select Position --</option>
+                        <option value="Teacher I">Teacher I</option>
+                        <option value="Teacher II">Teacher II</option>
+                        <option value="Teacher III">Teacher III</option>
+                        <option value="Master Teacher I">Master Teacher I</option>
+                        <option value="Master Teacher II">Master Teacher II</option>
+                        <option value="Master Teacher III">Master Teacher III</option>
+                        <option value="Master Teacher IV">Master Teacher IV</option>
+                        <option value="Head Teacher I">Head Teacher I</option>
+                        <option value="Head Teacher II">Head Teacher II</option>
+                        <option value="Head Teacher III">Head Teacher III</option>
+                        <option value="Head Teacher IV">Head Teacher IV</option>
+                        <option value="Head Teacher V">Head Teacher V</option>
+                        <option value="Head Teacher VI">Head Teacher VI</option>
+                        <option value="Principal I">Principal I</option>
+                        <option value="Principal II">Principal II</option>
+                        <option value="Principal III">Principal III</option>
+                        <option value="Principal IV">Principal IV</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Salary Grade, Step & Monthly Salary</label>
+                    <select id="salary" required>
+                        <option value="">-- Select Salary Grade & Step --</option>
+                        
+                        <!-- Salary Grade 11 -->
+                        <option value="31992">SG 11 – Step 1 – ₱31,992</option>
+                        <option value="32365">SG 11 – Step 2 – ₱32,365</option>
+                        <option value="32742">SG 11 – Step 3 – ₱32,742</option>
+                        <option value="33122">SG 11 – Step 4 – ₱33,122</option>
+                        <option value="33505">SG 11 – Step 5 – ₱33,505</option>
+
+                        <!-- Salary Grade 12 -->
+                        <option value="34584">SG 12 – Step 1 – ₱34,584</option>
+                        <option value="34987">SG 12 – Step 2 – ₱34,987</option>
+                        <option value="35395">SG 12 – Step 3 – ₱35,395</option>
+                        <option value="35807">SG 12 – Step 4 – ₱35,807</option>
+                        <option value="36224">SG 12 – Step 5 – ₱36,224</option>
+
+                        <!-- Salary Grade 13 -->
+                        <option value="37511">SG 13 – Step 1 – ₱37,511</option>
+                        <option value="37949">SG 13 – Step 2 – ₱37,949</option>
+                        <option value="38391">SG 13 – Step 3 – ₱38,391</option>
+                        <option value="38839">SG 13 – Step 4 – ₱38,839</option>
+                        <option value="39292">SG 13 – Step 5 – ₱39,292</option>
+
+                        <!-- Salary Grade 14 -->
+                        <option value="40883">SG 14 – Step 1 – ₱40,883</option>
+                        <option value="41360">SG 14 – Step 2 – ₱41,360</option>
+                        <option value="41843">SG 14 – Step 3 – ₱41,843</option>
+                        <option value="42331">SG 14 – Step 4 – ₱42,331</option>
+                        <option value="42825">SG 14 – Step 5 – ₱42,825</option>
+
+                        <!-- Salary Grade 15 -->
+                        <option value="44875">SG 15 – Step 1 – ₱44,875</option>
+                        <option value="45398">SG 15 – Step 2 – ₱45,398</option>
+                        <option value="45928">SG 15 – Step 3 – ₱45,928</option>
+                        <option value="46463">SG 15 – Step 4 – ₱46,463</option>
+                        <option value="47005">SG 15 – Step 5 – ₱47,005</option>
+
+                        <!-- Salary Grade 16 -->
+                        <option value="49835">SG 16 – Step 1 – ₱49,835</option>
+                        <option value="50416">SG 16 – Step 2 – ₱50,416</option>
+                        <option value="51004">SG 16 – Step 3 – ₱51,004</option>
+                        <option value="51599">SG 16 – Step 4 – ₱51,599</option>
+                        <option value="52201">SG 16 – Step 5 – ₱52,201</option>
+
+                        <!-- Salary Grade 17 -->
+                        <option value="54964">SG 17 – Step 1 – ₱54,964</option>
+                        <option value="55605">SG 17 – Step 2 – ₱55,605</option>
+                        <option value="56254">SG 17 – Step 3 – ₱56,254</option>
+                        <option value="56910">SG 17 – Step 4 – ₱56,910</option>
+                        <option value="57574">SG 17 – Step 5 – ₱57,574</option>
+
+                        <!-- Salary Grade 18 -->
+                        <option value="60631">SG 18 – Step 1 – ₱60,631</option>
+                        <option value="61338">SG 18 – Step 2 – ₱61,338</option>
+                        <option value="62054">SG 18 – Step 3 – ₱62,054</option>
+                        <option value="62778">SG 18 – Step 4 – ₱62,778</option>
+                        <option value="63510">SG 18 – Step 5 – ₱63,510</option>
+
+                        <!-- Salary Grade 19 -->
+                        <option value="67005">SG 19 – Step 1 – ₱67,005</option>
+                        <option value="67787">SG 19 – Step 2 – ₱67,787</option>
+                        <option value="68578">SG 19 – Step 3 – ₱68,578</option>
+                        <option value="69378">SG 19 – Step 4 – ₱69,378</option>
+                        <option value="70188">SG 19 – Step 5 – ₱70,188</option>
+
+                        <!-- Salary Grade 20 -->
+                        <option value="74961">SG 20 – Step 1 – ₱74,961</option>
+                        <option value="75836">SG 20 – Step 2 – ₱75,836</option>
+                        <option value="76721">SG 20 – Step 3 – ₱76,721</option>
+                        <option value="77616">SG 20 – Step 4 – ₱77,616</option>
+                        <option value="78522">SG 20 – Step 5 – ₱78,522</option>
+
+                        <!-- Salary Grade 21 -->
+                        <option value="83161">SG 21 – Step 1 – ₱83,161</option>
+                        <option value="84132">SG 21 – Step 2 – ₱84,132</option>
+                        <option value="85114">SG 21 – Step 3 – ₱85,114</option>
+                        <option value="86108">SG 21 – Step 4 – ₱86,108</option>
+                        <option value="87114">SG 21 – Step 5 – ₱87,114</option>
+
+                        <!-- Salary Grade 22 -->
+                        <option value="92167">SG 22 – Step 1 – ₱92,167</option>
+                        <option value="93243">SG 22 – Step 2 – ₱93,243</option>
+                        <option value="94332">SG 22 – Step 3 – ₱94,332</option>
+                        <option value="95433">SG 22 – Step 4 – ₱95,433</option>
+                        <option value="96547">SG 22 – Step 5 – ₱96,547</option>
+
+                        <!-- Salary Grade 23 -->
+                        <option value="102690">SG 23 – Step 1 – ₱102,690</option>
+                        <option value="103889">SG 23 – Step 2 – ₱103,889</option>
+                        <option value="105103">SG 23 – Step 3 – ₱105,103</option>
+                        <option value="106332">SG 23 – Step 4 – ₱106,332</option>
+                        <option value="107575">SG 23 – Step 5 – ₱107,575</option>
+
+                        <!-- Salary Grade 24 -->
+                        <option value="114755">SG 24 – Step 1 – ₱114,755</option>
+                        <option value="116095">SG 24 – Step 2 – ₱116,095</option>
+                        <option value="117451">SG 24 – Step 3 – ₱117,451</option>
+                        <option value="118824">SG 24 – Step 4 – ₱118,824</option>
+                        <option value="120212">SG 24 – Step 5 – ₱120,212</option>
+
+                        <!-- Salary Grade 25 -->
+                        <option value="127322">SG 25 – Step 1 – ₱127,322</option>
+                        <option value="128809">SG 25 – Step 2 – ₱128,809</option>
+                        <option value="130313">SG 25 – Step 3 – ₱130,313</option>
+                        <option value="131834">SG 25 – Step 4 – ₱131,834</option>
+                        <option value="133373">SG 25 – Step 5 – ₱133,373</option>
+                    </select>
+                </div>
+
+                <!-- LEAVE DETAILS -->
+                <div class="form-group">
+                    <label>Date of Filing</label>
+                    <input type="date" id="dateOfFiling" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Type of Leave</label>
+                    <select id="leaveType" required>
+                        <option value="">-- Select Type of Leave --</option>
+                        <option value="Vacation Leave (Sec. 51, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Vacation Leave</option>
+                        <option value="Mandatory/Forced Leave (Sec. 25, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Mandatory / Forced Leave</option>
+                        <option value="Sick Leave (Sec. 43, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Sick Leave</option>
+                        <option value="Maternity Leave (R.A. No. 11210/IRR issued by CSC, DOLE and SSS)">Maternity Leave</option>
+                        <option value="Paternity Leave (R.A. No. 8187/CSC MC No. 71, s. 1998, as amended)">Paternity Leave</option>
+                        <option value="Special Privilege Leave (Sec. 21, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Special Privilege Leave</option>
+                        <option value="Solo Parent Leave (R.A. No. 8972/CSC MC No. 8, s. 2004)">Solo Parent Leave</option>
+                        <option value="Study Leave (Sec. 68, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Study Leave</option>
+                        <option value="10-Day VAWC Leave (R.A. No. 9262/CSC MC No. 15, s. 2005)">10-Day VAWC Leave</option>
+                        <option value="Rehabilitation Privilege (Sec. 55, Rule XVI, Omnibus Rules Implementing E.O. No. 292)">Rehabilitation Privilege</option>
+                        <option value="Special Leave Benefits for Women (R.A. No. 9710/CSC MC No. 25, s. 2010)">Special Leave Benefits for Women</option>
+                        <option value="Special Emergency (Calamity) Leave (CSC MC No. 2, s. 2012, as amended)">Special Emergency (Calamity) Leave</option>
+                        <option value="Adoption Leave (R.A. No. 8552)">Adoption Leave</option>
+                        <option value="Wellness Leave">Wellness Leave</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Details of Leave (Specify Location/Hospital/Illness if applicable)</label>
+                    <input type="text" id="leaveDetails" placeholder="e.g. Within Philippines / Hospitalized for Dengue / BAR Exam Prep">
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Working Days Applied For</label>
+                    <input type="number" id="workingDays" min="1" placeholder="e.g. 3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Inclusive Dates</label>
+                    <input type="text" id="inclusiveDates" placeholder="e.g. Oct 12 - Oct 14, 2026" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Commutation Requested?</label>
+                    <select id="commutation" required>
+                        <option value="Not Requested">Not Requested</option>
+                        <option value="Requested">Requested</option>
+                    </select>
+                </div>
+
+                <!-- SIGNATURE PHOTO UPLOAD -->
+                <div class="form-group full-width">
+                    <label>Upload E-Signature (Image File: PNG, JPG, JPEG)</label>
+                    <div class="signature-upload-container">
+                        <input type="file" id="signatureFile" accept="image/*" onchange="previewSignature(event)" required>
+                        <div>
+                            <img id="signaturePreviewImg" class="signature-preview" alt="Signature Preview">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="btn-submit-container">
+                <button type="submit" class="btn btn-primary">Submit Application</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Set Default Date of Filing to Today
+        document.getElementById('dateOfFiling').valueAsDate = new Date();
+
+        let uploadedSignatureBase64 = "";
+
+        // Preview signature image and convert to Base64
+        function previewSignature(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('signaturePreviewImg');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedSignatureBase64 = e.target.result;
+                    preview.src = e.target.result;
+                    preview.style.display = 'inline-block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                uploadedSignatureBase64 = "";
+                preview.style.display = 'none';
+            }
+        }
+
+        // Form Submission
+        function submitApplication(e) {
+            e.preventDefault();
+
+            if (!uploadedSignatureBase64) {
+                alert("Please upload an image of your signature before submitting.");
+                return;
+            }
+
+            const applicationData = {
+                id: Date.now(),
+                name: document.getElementById('applicantName').value,
+                email: document.getElementById('applicantEmail').value,
+                office: document.getElementById('office').value,
+                position: document.getElementById('position').value,
+                salary: document.getElementById('salary').value,
+                dateOfFiling: document.getElementById('dateOfFiling').value,
+                leaveType: document.getElementById('leaveType').value,
+                leaveDetails: document.getElementById('leaveDetails').value,
+                workingDays: document.getElementById('workingDays').value,
+                inclusiveDates: document.getElementById('inclusiveDates').value,
+                commutation: document.getElementById('commutation').value,
+                signature: uploadedSignatureBase64,
+                status: 'Pending',
+                daysWithPay: 0,
+                daysWithoutPay: 0,
+                disapprovalReason: ''
+            };
+
+            let existingLeaves = JSON.parse(localStorage.getItem('teacher_leaves')) || [];
+            existingLeaves.push(applicationData);
+            localStorage.setItem('teacher_leaves', JSON.stringify(existingLeaves));
+
+            alert("Leave Application successfully submitted! Your supervisor will review it shortly.");
+            document.getElementById('leaveApplicationForm').reset();
+            document.getElementById('signaturePreviewImg').style.display = 'none';
+            uploadedSignatureBase64 = "";
+            document.getElementById('dateOfFiling').valueAsDate = new Date();
+        }
+    </script>
+</body>
+</html>
